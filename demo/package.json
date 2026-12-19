@@ -1,0 +1,10 @@
+{
+  "name": "pane-link-sample",
+  "displayName": "Pane Link sample webviews",
+  "publisher": "samples",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./index.js"
+}

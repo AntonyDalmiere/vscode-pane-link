@@ -1,0 +1,210 @@
+{
+  "name": "pane-link",
+  "displayName": "Pane Link",
+  "description": "Automatically sync scrolling in rendered diffs, with optional linking for matching side-by-side previews.",
+  "version": "0.4.1",
+  "publisher": "AntonyDalmiere",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "vsce package --no-dependencies --githubBranch main",
+    "check": "node tools/check-package.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "paneLink.toggle",
+        "category": "Pane Link",
+        "title": "Toggle Scroll Sync"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "Pane Link",
+        "properties": {
+          "paneLink.enabled": {
+            "type": "boolean",
+            "default": true,
+            "scope": "application",
+            "description": "Automatically sync scrolling in eligible previews. The Scroll sync status button controls the same switch.",
+            "order": 1
+          },
+          "paneLink.trigger": {
+            "type": "string",
+            "order": 2,
+            "scope": "application",
+            "default": "diffOnly",
+            "description": "Choose when to link previews. All choices include recognized rendered diffs.",
+            "enum": [
+              "diffOnly",
+              "sameFile",
+              "sameName",
+              "sameViewer"
+            ],
+            "enumItemLabels": [
+              "Rendered diffs only",
+              "Diffs or same file",
+              "Diffs or same filename",
+              "Diffs or same viewer"
+            ],
+            "enumDescriptions": [
+              "Keep separate preview tabs independent, even when they use the same viewer.",
+              "Also link two previews with the same viewer and identical full file URI, including the revision.",
+              "Also link files with identical names and extensions in the same viewer, even across folders and revisions.",
+              "Also link any two previews using the same viewer. This restores the broad pairing behavior of 0.3."
+            ]
+          },
+          "paneLink.tracking": {
+            "type": "string",
+            "order": 3,
+            "scope": "application",
+            "default": "auto",
+            "description": "Choose how vertical movement is copied between linked panes.",
+            "enum": [
+              "auto",
+              "percentage",
+              "relative",
+              "wheel"
+            ],
+            "enumItemLabels": [
+              "Automatic",
+              "Match percentage",
+              "Preserve offset",
+              "Mirror wheel input"
+            ],
+            "enumDescriptions": [
+              "Match scroll percentages when possible. Otherwise mirror wheel input on supported desktops.",
+              "Match the position in each page’s scroll range. Requires two accessible scrollbars.",
+              "Keep the initial difference in percentage points between panes. Requires two accessible scrollbars.",
+              "Forward vertical wheel events on macOS and Linux X11 or XWayland. Different page lengths may drift."
+            ]
+          }
+        },
+        "order": 1
+      },
+      {
+        "title": "Timing",
+        "order": 2,
+        "properties": {
+          "paneLink.linkDelayMs": {
+            "type": "integer",
+            "order": 1,
+            "default": 240,
+            "minimum": 0,
+            "maximum": 10000,
+            "scope": "application",
+            "description": "Wait after a comparison opens before checking for panes, in milliseconds."
+          },
+          "paneLink.pollIntervalMs": {
+            "type": "integer",
+            "order": 2,
+            "default": 55,
+            "minimum": 16,
+            "maximum": 1000,
+            "scope": "application",
+            "description": "Milliseconds between scrollbar checks. Lower values can increase CPU usage."
+          },
+          "paneLink.wheelPollIntervalMs": {
+            "type": "integer",
+            "order": 3,
+            "default": 30,
+            "minimum": 10,
+            "maximum": 1000,
+            "scope": "application",
+            "description": "Milliseconds between X11 wheel checks or macOS window checks. macOS forwards wheel events immediately."
+          },
+          "paneLink.retryDelayMs": {
+            "type": "integer",
+            "order": 4,
+            "default": 350,
+            "minimum": 50,
+            "maximum": 30000,
+            "scope": "application",
+            "description": "Initial wait in milliseconds when the previews are still loading. Doubles on each retry up to the retry limit."
+          },
+          "paneLink.maxRetryDelayMs": {
+            "type": "integer",
+            "order": 5,
+            "default": 12000,
+            "minimum": 50,
+            "maximum": 120000,
+            "scope": "application",
+            "description": "Maximum wait in milliseconds between detection attempts. Also caps the first retry."
+          },
+          "paneLink.feedbackDelayMs": {
+            "type": "integer",
+            "order": 6,
+            "default": 350,
+            "minimum": 0,
+            "maximum": 3000,
+            "scope": "application",
+            "description": "Milliseconds to ignore delayed scroll updates from the receiving pane. Use zero to disable the timed guard."
+          }
+        }
+      }
+    ]
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  },
+  "author": {
+    "name": "Antony Dalmiere",
+    "url": "https://github.com/AntonyDalmiere"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0A1426",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AntonyDalmiere/vscode-pane-link.git"
+  },
+  "homepage": "https://github.com/AntonyDalmiere/vscode-pane-link#readme",
+  "bugs": {
+    "url": "https://github.com/AntonyDalmiere/vscode-pane-link/issues"
+  },
+  "keywords": [
+    "scroll",
+    "sync",
+    "diff",
+    "preview",
+    "webview",
+    "H5P"
+  ],
+  "files": [
+    "extension.js",
+    "bridge.js",
+    "sync.js",
+    "settings.js",
+    "detection.js",
+    "PaneBridge.cs",
+    "linux.py",
+    "mac.swift",
+    "media/icon.png",
+    "LICENSE.txt",
+    "README.md",
+    "CHANGELOG.md"
+  ]
+}

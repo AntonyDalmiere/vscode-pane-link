@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.vsix
+*.vsixmanifest
+SHA256SUMS
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+.demo-profile/
