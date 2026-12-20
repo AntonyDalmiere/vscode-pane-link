@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+- Added a quick start and FAQ for syncing side-by-side previews, webviews and rendered diffs.
+- Moved desktop requirements, timing settings and troubleshooting into the README.
+- Updated the Marketplace keywords to reflect support for custom editors. Scrolling behavior is unchanged.
+
 ## 0.4.1
 
 - Improved Linux preview detection when AT-SPI reports both the viewport and a longer document.

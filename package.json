@@ -2,7 +2,7 @@
   "name": "pane-link",
   "displayName": "Pane Link",
   "description": "Automatically sync scrolling in rendered diffs, with optional linking for matching side-by-side previews.",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "publisher": "AntonyDalmiere",
   "license": "MIT",
   "engines": {
@@ -191,7 +191,7 @@
     "diff",
     "preview",
     "webview",
-    "H5P"
+    "custom editor"
   ],
   "files": [
     "extension.js",
