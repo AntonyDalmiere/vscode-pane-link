@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3
+
+- Updated the Marketplace display name, description and search keywords for preview and diff scrolling.
+- Added setup examples for split views, third-party webviews and documents of different lengths. Scrolling behavior and defaults are unchanged.
+
 ## 0.4.2
 
 - Added a quick start and FAQ for syncing side-by-side previews, webviews and rendered diffs.

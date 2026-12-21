@@ -1,8 +1,8 @@
 {
   "name": "pane-link",
-  "displayName": "Pane Link",
-  "description": "Automatically sync scrolling in rendered diffs, with optional linking for matching side-by-side previews.",
-  "version": "0.4.2",
+  "displayName": "Pane Link - Sync Scrolling for Previews and Diffs",
+  "description": "Scroll two previews together in VS Code split view. Sync vertical scrolling in compatible webviews, custom editors and rendered diffs.",
+  "version": "0.4.3",
   "publisher": "AntonyDalmiere",
   "license": "MIT",
   "engines": {
@@ -191,7 +191,19 @@
     "diff",
     "preview",
     "webview",
-    "custom editor"
+    "custom editor",
+    "scroll sync",
+    "synchronized scrolling",
+    "sync scroll",
+    "linked scrolling",
+    "split view",
+    "split editor",
+    "side by side",
+    "locked scrolling",
+    "compare files",
+    "rendered diff",
+    "non-text editor",
+    "scroll offset"
   ],
   "files": [
     "extension.js",

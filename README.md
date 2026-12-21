@@ -4,66 +4,80 @@
 
 # Pane Link
 
-**Scroll either preview. The other follows.**
+**Sync scrolling between two previews in VS Code.**
 
-Synchronize vertical scrolling between side-by-side previews, webviews, custom editors and rendered diffs in Visual Studio Code.
+Scroll either side of a rendered diff and the other follows. Pane Link works with compatible custom editors and third-party webviews on Windows, macOS and Linux.
 
 [Install Pane Link](https://marketplace.visualstudio.com/items?itemName=AntonyDalmiere.pane-link) · By [Antony Dalmiere](https://github.com/AntonyDalmiere)
 
 </div>
 
-![Two versions of a field guide scrolling together in VS Code as the user switches panes](media/demo.gif)
+![Two versions of a field guide in VS Code split view. Scrolling the left preview moves the right, then the right leads.](media/demo.gif)
 
-*Recorded in VS Code on Linux with two sample webviews and the **Diffs or same viewer** trigger.*
+*Recorded on Linux with two sample webviews and **Diffs or same viewer** enabled.*
 
-## Quick start
+## How do I sync scrolling between two previews in VS Code?
 
-1. Install **Pane Link** in VS Code desktop and open a trusted workspace.
-2. Open a rendered side-by-side diff in your viewer. Pane Link automatically links recognized comparisons.
-3. Scroll either pane. Click **Scroll sync** in the status bar to pause or resume.
+Install Pane Link in **VS Code desktop 1.90+** and open a trusted workspace.
 
-## Frequently asked questions
+- **For one rendered diff**, open the comparison side by side in your viewer. Pane Link automatically links recognized diffs.
+- **For separate tabs**, show exactly two previews side by side in the same viewer. In Settings, search for `@ext:AntonyDalmiere.pane-link`, set **Trigger** to **Diffs or same viewer** and focus either preview.
 
-### How do I sync scrolling between two previews in VS Code?
+Scroll either pane. Click **Scroll sync** in the status bar to pause or resume, or run **Pane Link: Toggle Scroll Sync** from the Command Palette.
 
-For separate tabs, open exactly two previews side by side using the same viewer. Set **Pane Link › Trigger** to **Diffs or same viewer**, then focus either preview.
+## How do I sync only two previews in split view?
 
-### Can I synchronize scrolling in a non-text diff editor?
+Choose the narrowest **Trigger** that fits your files. Every option includes recognized rendered diffs. The table shows which separate previews can also link.
 
-Yes, if Pane Link can detect both scrollable panes in your viewer’s rendered diff. Ordinary text diffs keep VS Code’s built-in scrolling.
-
-### Why doesn’t VS Code’s Locked Scrolling work with my previews?
-
-A preview can scroll inside its own webview independently of the editor. If **View: Toggle Locked Scrolling Across Editors** leaves a preview behind, try Pane Link. It uses local desktop accessibility services to find the two panes.
-
-### Can I synchronize two webviews from a third-party extension?
-
-Yes, if both previews use the same viewer and expose accessible scrollbars or accept mirrored wheel input. No changes to the viewer are required. Nested frames and custom scroll controls can prevent detection.
-
-### How do I compare two files without linking unrelated previews?
-
-Search for `@ext:AntonyDalmiere.pane-link` in Settings. Every **Trigger** includes recognized rendered diffs. The table shows which separate previews can also link.
-
-| Trigger | Additional previews from the same viewer |
+| Trigger | What links in the same viewer |
 | --- | --- |
-| **Rendered diffs only** (default) | None, even if the files share an extension |
-| **Diffs or same file** | The same full file URI, including the revision |
-| **Diffs or same filename** | Matching names such as `before/guide.md` and `after/guide.md` |
-| **Diffs or same viewer** | Any two previews, even with different filenames |
+| **Rendered diffs only** (default) | Separate tabs stay independent |
+| **Diffs or same file** | Two views of the same file URI, including the revision |
+| **Diffs or same filename** | `before/guide.md` and `after/guide.md`, while `budget.md` stays independent |
+| **Diffs or same viewer** | Any two previews, including webviews that expose no file URI |
 
-Filename matching is case-sensitive. For webviews that provide no file URI, use **Diffs or same viewer**.
+Filename matching is case-sensitive. If more than two previews are visible, Pane Link leaves them alone. Hide the extra preview and focus one of the two you want to compare.
 
-### Can I sync documents of different lengths?
+## Can I sync documents of different lengths?
 
-**Automatic** tracking matches scroll percentages when possible. Halfway down one document puts you halfway down the other. On supported desktops it can fall back to **Mirror wheel input**, which can drift when page lengths differ.
+**Automatic** tracking matches scroll percentages when possible. Halfway down a short document puts you halfway down a longer one. On supported desktops it can fall back to **Mirror wheel input**, which can drift when the lengths differ.
 
 ### How do I keep a scroll offset between panes?
 
-Pause **Scroll sync**, line up the headings, select **Tracking › Preserve offset**, then resume. **Preserve offset** and **Match percentage** both require accessible scrollbars.
+If a new introduction moves a heading from 20% to 35%, pause **Scroll sync**, line up the headings, choose **Tracking › Preserve offset** and resume. When the left pane reaches 40%, the right follows to 55%. **Preserve offset** and **Match percentage** require two accessible scrollbars.
+
+To use this setup for two versions of `guide.md` in different folders, add these entries to **User Settings (JSON)**.
+
+```json
+{
+  "paneLink.trigger": "sameName",
+  "paneLink.tracking": "relative"
+}
+```
+
+[Compare tracking modes with worked examples](https://dev.to/antooooony/how-to-sync-scrolling-between-two-documents-of-different-lengths-in-vs-code-1c3m)
+
+## Frequently asked questions
+
+### How do I scroll both panes simultaneously in a VS Code split editor?
+
+For two plain text files, use [View: Toggle Locked Scrolling Across Editors](https://code.visualstudio.com/updates/v1_88#_locked-scrolling). Ordinary text diffs already scroll together. Pane Link handles vertical scrolling in rendered panes.
+
+### Can I synchronize scrolling in a non-text diff editor?
+
+Yes, if Pane Link can identify both scrollable panes in the custom diff editor. Keep both versions visible side by side and leave **Rendered diffs only** selected.
+
+### Why doesn’t VS Code’s Locked Scrolling work with my previews?
+
+A preview can scroll inside its own webview independently of the text editor. Pane Link uses local desktop accessibility services to find the scroll controls in the viewer you already use.
+
+### Can I synchronize two webviews from a third-party extension?
+
+Yes, when both previews use the same viewer and expose accessible scrollbars or accept mirrored wheel input. No viewer changes are needed. Nested frames and custom scroll controls can prevent detection. [See which webview pairs matched in a VS Code test](https://dev.to/antooooony/can-you-sync-scrolling-in-non-text-editors-and-third-party-webviews-in-vs-code-20a0).
 
 ### Does Pane Link work on Windows, macOS and Linux?
 
-Use VS Code 1.90 or later. For WSL, Remote SSH or containers, install Pane Link on the local desktop.
+Yes. For WSL, Remote SSH or Dev Containers, install Pane Link on the local desktop.
 
 | Desktop | Requirements |
 | --- | --- |
@@ -74,7 +88,7 @@ Use VS Code 1.90 or later. For WSL, Remote SSH or containers, install Pane Link 
 <details>
 <summary>Troubleshooting and timing settings</summary>
 
-- **No status button?** Focus a preview, check workspace trust and confirm that **Trigger** matches your layout. You can also run **Pane Link: Toggle Scroll Sync** from the Command Palette.
+- **No status button?** Focus a preview, check workspace trust and confirm that **Trigger** matches your layout.
 - **Waiting** means detection will retry. Try closing extra previews and keeping both panes visible.
 - **Unavailable** means the desktop helper failed. Hover over the status item or open **Output › Pane Link** for details. After fixing permissions, refocus VS Code.
 
